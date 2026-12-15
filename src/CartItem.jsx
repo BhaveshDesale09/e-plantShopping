@@ -8,29 +8,42 @@ const CartItem = ({ onContinueShopping }) => {
   const dispatch = useDispatch();
 
   // Calculate total amount for all products in the cart
-  const calculateTotalAmount = () => {
- 
-  };
 
-  const handleContinueShopping = (e) => {
-   
-  };
+const calculateTotalAmount = () => {
+  return cart.reduce((total, item) => {
+    const price = Number(item.cost.replace('$', ''));
+    return total + price * item.quantity;
+  }, 0).toFixed(2);
+};
 
+const handleContinueShopping = (e) => {
+  e.preventDefault();
+  onContinueShopping(e);
+};
 
+const handleIncrement = (item) => {
+  dispatch(updateQuantity({
+    name: item.name,
+    quantity: item.quantity + 1
+  }));
+};
 
-  const handleIncrement = (item) => {
-  };
+const handleDecrement = (item) => {
+  dispatch(updateQuantity({
+    name: item.name,
+    quantity: item.quantity - 1
+  }));
+};
 
-  const handleDecrement = (item) => {
-   
-  };
+const handleRemove = (item) => {
+  dispatch(removeItem(item.name));
+};
 
-  const handleRemove = (item) => {
-  };
+const calculateTotalCost = (item) => {
+  const price = Number(item.cost.replace('$', ''));
+  return (price * item.quantity).toFixed(2);
+};
 
-  // Calculate total cost based on quantity for an item
-  const calculateTotalCost = (item) => {
-  };
 
   return (
     <div className="cart-container">
